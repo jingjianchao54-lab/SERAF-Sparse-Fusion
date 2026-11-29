@@ -1,0 +1,51 @@
+{
+  "amendment_file": "SERAF_Protocol_v2_amendment.md",
+  "amendment_sha256": "edb955d493677686fd5fcdfc3d32ccbc18871e5f1f663c359b3d039cc84d14cf",
+  "code_tree_sha256": "54bbec3d08dd67e247a0bb348205be4803aa11f800d979e177369917cc659d9e",
+  "cohort_builder_sha256": "0c0610db114d66b6c59a1c59b69ab7a84e8856a76f294f5ddc6a246198091067",
+  "v2_core_sha256": "d7a16fce51fe79b95ecca19f47f548c3e0a0da773263b231079261baa9a9eeaf",
+  "git_commit": "nogit",
+  "locked_utc": "2026-11-27T23:42:42Z",
+  "dev_validation_unit_check": {
+    "all_beauty": {
+      "pi_T": {
+        "q25": 0.04028,
+        "median": 0.05777,
+        "q75": 0.078566,
+        "iqr": 0.038286
+      },
+      "tau_T": {
+        "q25": 0.051575,
+        "median": 0.052482,
+        "q75": 0.052878,
+        "iqr": 0.001304
+      },
+      "pi_C": {
+        "q25": 0.5,
+        "median": 1.0,
+        "q75": 1.966667,
+        "iqr": 1.466667
+      }
+    },
+    "handmade": {
+      "pi_T": {
+        "q25": 0.188575,
+        "median": 0.238749,
+        "q75": 0.28919,
+        "iqr": 0.100615
+      },
+      "tau_T": {
+        "q25": 0.217576,
+        "median": 0.228201,
+        "q75": 0.237024,
+        "iqr": 0.019449
+      },
+      "pi_C": {
+        "q25": 0.5,
+        "median": 0.666667,
+        "q75": 1.333333,
+        "iqr": 0.833333
+      }
+    }
+  }
+}

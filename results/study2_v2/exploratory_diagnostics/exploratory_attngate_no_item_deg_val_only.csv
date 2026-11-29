@@ -1,0 +1,13 @@
+dataset,rho,split,attngate_full_cv_val,attngate_no_item_deg_cv_val,delta_no_item_deg_minus_full,rel_delta_pct,ref_mlpgate_val,ref_seraf2_u_val,ref_seraf2_p_val,selected_params_no_item_deg,analysis_role
+appliances,avg,val_5fold_cv_only,0.046776,0.045681,-0.001095,-2.3409,0.046015,0.044986,0.044999,"{""best_epochs_per_fold"": [1, 12, 5, 1, 12], ""d_a"": 8, ""dropout"": 0.1, ""lr"": 0.001, ""val_ndcg10_full_avg"": 0.045681, ""wd"": 0.001}",exploratory_val_only_no_test_access
+appliances,10,val_5fold_cv_only,,0.021888,,0.0,0.021034,0.020158,0.020696,,exploratory_val_only_no_test_access
+appliances,30,val_5fold_cv_only,,0.02502,,0.0,0.024947,0.024884,0.024495,,exploratory_val_only_no_test_access
+appliances,50,val_5fold_cv_only,,0.035081,,0.0,0.035163,0.034321,0.034987,,exploratory_val_only_no_test_access
+appliances,70,val_5fold_cv_only,,0.07201,,0.0,0.072633,0.070313,0.070783,,exploratory_val_only_no_test_access
+appliances,100,val_5fold_cv_only,,0.074409,,0.0,0.076301,0.075252,0.074032,,exploratory_val_only_no_test_access
+musical_instruments,avg,val_5fold_cv_only,0.023687,0.022904,-0.000783,-3.3056,0.02217,0.021958,0.022139,"{""best_epochs_per_fold"": [5, 13, 3, 9, 30], ""d_a"": 8, ""dropout"": 0.1, ""lr"": 0.001, ""val_ndcg10_full_avg"": 0.022904, ""wd"": 0.01}",exploratory_val_only_no_test_access
+musical_instruments,10,val_5fold_cv_only,,0.0126,,0.0,0.01189,0.011865,0.011984,,exploratory_val_only_no_test_access
+musical_instruments,30,val_5fold_cv_only,,0.013345,,0.0,0.013082,0.013977,0.014406,,exploratory_val_only_no_test_access
+musical_instruments,50,val_5fold_cv_only,,0.014846,,0.0,0.015245,0.014235,0.01459,,exploratory_val_only_no_test_access
+musical_instruments,70,val_5fold_cv_only,,0.03483,,0.0,0.033,0.032851,0.032877,,exploratory_val_only_no_test_access
+musical_instruments,100,val_5fold_cv_only,,0.0389,,0.0,0.037633,0.03686,0.03684,,exploratory_val_only_no_test_access

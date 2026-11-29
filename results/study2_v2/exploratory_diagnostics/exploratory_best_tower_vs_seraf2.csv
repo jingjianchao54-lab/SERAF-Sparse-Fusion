@@ -1,0 +1,31 @@
+dataset,data_role,rho,protocol,metric,selected_best_tower,seraf2_u_mean,best_tower_mean,delta,rel_delta_pct,ci_low,ci_high,p_two_sided_unadjusted,n_users,B
+pooled_new,exploratory_posthoc_excluding_pop,avg,full,ndcg10,"{""appliances"": {""10"": ""text"", ""30"": ""text"", ""50"": ""lightgcn"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}, ""musical_instruments"": {""10"": ""text"", ""30"": ""text"", ""50"": ""text"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}}",0.028799,0.024553,0.004247,17.2967,0.003171,0.005336,0.0001,4232,10000
+pooled_new,exploratory_posthoc_excluding_pop,10,full,ndcg10,app:text;mi:text,0.014558,0.012691,0.001867,14.7123,0.001,0.002736,0.0001,4232,10000
+pooled_new,exploratory_posthoc_excluding_pop,30,full,ndcg10,app:text;mi:text,0.016344,0.013572,0.002772,20.4211,0.001473,0.00409,0.0001,4232,10000
+pooled_new,exploratory_posthoc_excluding_pop,50,full,ndcg10,app:lightgcn;mi:text,0.022656,0.014987,0.007668,51.1666,0.005714,0.009607,0.0001,4232,10000
+pooled_new,exploratory_posthoc_excluding_pop,70,full,ndcg10,app:lightgcn;mi:lightgcn,0.044056,0.040171,0.003885,9.6716,0.001881,0.005957,0.0002,4232,10000
+pooled_new,exploratory_posthoc_excluding_pop,100,full,ndcg10,app:lightgcn;mi:lightgcn,0.046383,0.041341,0.005042,12.195,0.002706,0.007352,0.0001,4232,10000
+appliances,exploratory_posthoc_excluding_pop,avg,full,ndcg10,"{""10"": ""text"", ""30"": ""text"", ""50"": ""lightgcn"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}",0.040649,0.034847,0.005801,16.6482,0.004103,0.007479,0.0001,2210,10000
+appliances,exploratory_posthoc_excluding_pop,10,full,ndcg10,text,0.019086,0.018257,0.000829,4.5409,-0.000369,0.002004,0.168783,2210,10000
+appliances,exploratory_posthoc_excluding_pop,30,full,ndcg10,text,0.023082,0.019525,0.003557,18.2171,0.00167,0.005416,0.0002,2210,10000
+appliances,exploratory_posthoc_excluding_pop,50,full,ndcg10,lightgcn,0.032359,0.020516,0.011842,57.7216,0.008992,0.014736,0.0001,2210,10000
+appliances,exploratory_posthoc_excluding_pop,70,full,ndcg10,lightgcn,0.063983,0.058535,0.005448,9.3067,0.002168,0.00879,0.0015,2210,10000
+appliances,exploratory_posthoc_excluding_pop,100,full,ndcg10,lightgcn,0.064734,0.057403,0.007331,12.7714,0.003799,0.010809,0.0001,2210,10000
+musical_instruments,exploratory_posthoc_excluding_pop,avg,full,ndcg10,"{""10"": ""text"", ""30"": ""text"", ""50"": ""text"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}",0.01695,0.014258,0.002692,18.8817,0.001381,0.004045,0.0001,2022,10000
+musical_instruments,exploratory_posthoc_excluding_pop,10,full,ndcg10,text,0.010031,0.007126,0.002905,40.7728,0.00168,0.004223,0.0001,2022,10000
+musical_instruments,exploratory_posthoc_excluding_pop,30,full,ndcg10,text,0.009606,0.007619,0.001986,26.0687,0.000227,0.003839,0.031397,2022,10000
+musical_instruments,exploratory_posthoc_excluding_pop,50,full,ndcg10,text,0.012952,0.009458,0.003494,36.9469,0.000868,0.006173,0.009399,2022,10000
+musical_instruments,exploratory_posthoc_excluding_pop,70,full,ndcg10,lightgcn,0.02413,0.021807,0.002323,10.651,-9e-06,0.004738,0.054995,2022,10000
+musical_instruments,exploratory_posthoc_excluding_pop,100,full,ndcg10,lightgcn,0.028031,0.025279,0.002752,10.8862,-0.00024,0.005813,0.076492,2022,10000
+all_beauty,exploratory_dev_excluding_pop,avg,full,ndcg10,"{""10"": ""text"", ""30"": ""text"", ""50"": ""lightgcn"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}",0.042767,0.034712,0.008055,23.2049,0.005089,0.011163,0.0001,995,10000
+all_beauty,exploratory_dev_excluding_pop,10,full,ndcg10,text,0.023488,0.021706,0.001782,8.2103,-0.001792,0.005819,0.347365,995,10000
+all_beauty,exploratory_dev_excluding_pop,30,full,ndcg10,text,0.030972,0.018764,0.012208,65.0567,0.006115,0.018954,0.0006,995,10000
+all_beauty,exploratory_dev_excluding_pop,50,full,ndcg10,lightgcn,0.034772,0.023955,0.010817,45.156,0.004382,0.017444,0.0024,995,10000
+all_beauty,exploratory_dev_excluding_pop,70,full,ndcg10,lightgcn,0.062198,0.053174,0.009024,16.9715,0.003668,0.014447,0.0006,995,10000
+all_beauty,exploratory_dev_excluding_pop,100,full,ndcg10,lightgcn,0.062404,0.055961,0.006443,11.5139,0.003121,0.009974,0.0005,995,10000
+handmade,exploratory_dev_excluding_pop,avg,full,ndcg10,"{""10"": ""text"", ""30"": ""text"", ""50"": ""text"", ""70"": ""lightgcn"", ""100"": ""lightgcn""}",0.064735,0.055383,0.009352,16.8861,0.005345,0.01364,0.0001,992,10000
+handmade,exploratory_dev_excluding_pop,10,full,ndcg10,text,0.023856,0.020521,0.003335,16.2527,0.000491,0.006291,0.022898,992,10000
+handmade,exploratory_dev_excluding_pop,30,full,ndcg10,text,0.037105,0.028069,0.009035,32.1886,0.003201,0.015268,0.0034,992,10000
+handmade,exploratory_dev_excluding_pop,50,full,ndcg10,text,0.044568,0.032574,0.011995,36.8241,0.004036,0.020402,0.004,992,10000
+handmade,exploratory_dev_excluding_pop,70,full,ndcg10,lightgcn,0.10478,0.093678,0.011102,11.8511,0.004032,0.018564,0.004,992,10000
+handmade,exploratory_dev_excluding_pop,100,full,ndcg10,lightgcn,0.113366,0.102073,0.011293,11.0636,0.003442,0.019142,0.005799,992,10000

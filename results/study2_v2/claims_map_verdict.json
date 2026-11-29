@@ -1,0 +1,12 @@
+{
+  "passes": {
+    "F1.1": true,
+    "F1.2": false,
+    "F1.3": true,
+    "F1.4": true,
+    "F1.5": false
+  },
+  "claims_map_tier": "Tier 4: F1.1 or F1.2 fails",
+  "permitted_headline_claim": "No confirmed fusion gain on untouched data; empirical study of when reliability-aware fusion helps.",
+  "permitted_title": "When Does Reliability-Aware Fusion Help Sparse Review-Based Recommendation? A Two-Study Pre-Registered Evaluation"
+}

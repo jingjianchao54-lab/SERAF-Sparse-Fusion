@@ -1,0 +1,27 @@
+{
+  "g_lock_0_sha256": "d3ee1bcc53e549410c2c88d96305aa561bb0e12358d92aed973fb0919dd59402",
+  "spec_sha256": "c67f06e79f4ce085fdf3603d666c11631c9ab37b2a6beba4b642c6e5ce2026ab",
+  "osf_registration_url": "https://osf.io/2ug36",
+  "resolved_hyperparams_sha256": "d62150378467d770d6ed904294d3c01ecc3632ef5fe8a21e5b63cb7bb7a3662c",
+  "cutoff_selection_log_sha256": "7720df78eaf06a2bb8243420d0428a4cdfb3618c883200d382f3591103fa0887",
+  "eligibility_log_sha256": "48163d97456958a8c7d2d339b3096d17f01e64bd47078e63ff2fb4764a5c4167",
+  "floors_sha256": "c969657ba0b4c3e860f1cd9d38908d8146e21a320f3054c05180de3ca6b1d620",
+  "sigma0_sha256": "3bcd7496750d21b476887a1cb02fc26aed3534ae39ebdc976074aba15f1a1b73",
+  "deviation_log_sha256": "cb8c14c1b19a3a8a29cf5ae129adb27462a7f332764769ac66e1c727d2322f7a",
+  "pooled_g1_mde_by_rho_comp": {
+    "10|density_static": 0.00884,
+    "10|seraf2_u": 0.008711,
+    "30|density_static": 0.009532,
+    "30|seraf2_u": 0.009429
+  },
+  "pooled_g2_mde_by_rho": {
+    "10": 0.000869,
+    "30": 0.000779,
+    "50": 0.000958
+  },
+  "device": "cpu",
+  "pythonhashseed": "0",
+  "torch_num_threads": 16,
+  "torch_deterministic_algorithms": true,
+  "locked_utc": "2026-12-07T17:04:09Z"
+}

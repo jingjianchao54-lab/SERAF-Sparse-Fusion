@@ -1,0 +1,5 @@
+category,stage,users_in_window,excl_no_eligible_target,excl_lt2_stage_interactions,excl_empty_retained_mask,eligible_before_disjoint,excl_moved_to_test,eligible_final
+appliances,fit,1014,282,361,0,371,46,325
+appliances,test,1581,475,468,0,638,0,638
+musical_instruments,fit,819,161,336,0,322,102,220
+musical_instruments,test,1277,242,458,0,577,0,577

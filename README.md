@@ -54,9 +54,19 @@ python tests/test_seraf_v2.py
    DATA_DIR=/path/to/review_categories MODELS_DIR=/path/to/models bash run_seraf_v2_server.sh
    ```
 
-## Note on Lock Auditability
+## Post-Hoc Robustness Check: Global Time Split (v1.1.0)
 
-All locks (`results/study1_v1/LOCK.json`, `results/study2_v2/LOCK_A.json`, `results/study2_v2/LOCK_B.json`) are internal SHA-256 hash locks generated before test access, accompanied by complete `run_manifest.csv` and `test_access_log.csv` records. Heavy binary score caches (`*.npy`, `*.npz`, `*.pt`), per-user score dumps (`*.csv.gz`), and `validation_selection.csv` are excluded from the repository for size and are deterministically reproducible via the scripts above.
+Version `v1.1.0` adds the post-hoc leak-free global-time-split robustness check specified in `protocol/SERAF_GlobalSplit_Spec_v1.1.md` (externally registered on OSF before execution at https://osf.io/2ug36):
+
+- **Scripts:** `scripts/global_split_phase0_check.py` (§3.0 tiered pipeline verification, zero test access), `scripts/global_split_tier_c_diag.py` (§3.0(c) locked-LightGCN diagnostic), `scripts/global_split_run.py` (§3.2–3.4 two-stage leak-free global split, G-Lock 1, single test pass), and `run_global_split.sh`.
+- **Locks & Outputs (`results/global_split_robustness/`):** `G_LOCK_0.json`, `G_LOCK_1.json`, `pipeline_check_report.json`, `deviation_log.json`, `deviation_log.md`, `cutoff_selection_log.csv`, `eligibility_log.csv`, `global_split_floors.csv`, `global_split_sigma0.csv`, `global_split_resolved_hyperparams.json`, `global_split_descriptive.csv`, `global_split_significance.csv`, `global_split_verdict.json`, and `run_manifest_global_split.csv`.
+- **Determinism:** Executed on CPU with `PYTHONHASHSEED=0`, `torch.set_num_threads(16)`, and `torch.use_deterministic_algorithms(True)`.
+
+## Note on Lock Auditability & Reproduction Precision
+
+All locks (`results/study1_v1/LOCK.json`, `results/study2_v2/LOCK_A.json`, `results/study2_v2/LOCK_B.json`, `results/global_split_robustness/G_LOCK_0.json`, `results/global_split_robustness/G_LOCK_1.json`) are SHA-256 hash locks generated before test access, accompanied by complete run manifests and deviation logs. Heavy binary score caches (`*.npy`, `*.npz`, `*.pt`), per-user score dumps (`*.csv.gz`), and `validation_selection.csv` are excluded from the repository for size and are reproducible via the scripts above.
+
+**ItemCF reproduction note:** `seraf/backbones.py:84` iterates an unsorted Python `set` when building per-user history index lists for `score_itemcf()`, so varying `PYTHONHASHSEED` changes `float32` summation order by up to `1.8 × 10⁻⁷` (1–1.5 ULPs). Across all 50 Study 2 validation caches (45,300 user evaluations), this caused `0 / 45,300` pessimistic-rank or top-10 changes (`max_cell_mean_ndcg10_abs_diff = 0.0`). `seraf/backbones.py` is kept unchanged to preserve archived Study 2 `v1.0.0` code; a re-run with a different `PYTHONHASHSEED` may differ at most in the last displayed digit of the ItemCF plug-in rows in Table 7.
 
 ## License
 

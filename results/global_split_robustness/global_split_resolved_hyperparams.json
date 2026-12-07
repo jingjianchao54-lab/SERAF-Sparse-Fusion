@@ -1,0 +1,134 @@
+{
+  "device": "cpu",
+  "rhos": [
+    10,
+    30,
+    50
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "categories": {
+    "appliances": {
+      "lightgcn": {
+        "10": {
+          "embedding_dim": 64,
+          "epochs": 400,
+          "lr": 0.005,
+          "reg": 0.1,
+          "tuned_at_rho": "10",
+          "val_ndcg10_seed2026": 0.006911
+        },
+        "30": {
+          "embedding_dim": 128,
+          "epochs": 200,
+          "lr": 0.005,
+          "reg": 0.1,
+          "tuned_at_rho": "30",
+          "val_ndcg10_seed2026": 0.003676
+        },
+        "50": {
+          "embedding_dim": 128,
+          "epochs": 400,
+          "lr": 0.005,
+          "reg": 0.1,
+          "tuned_at_rho": "50",
+          "val_ndcg10_seed2026": 0.014324
+        }
+      },
+      "density_static": {
+        "beta0": 4.0,
+        "beta_g": -2.0,
+        "boundary_extended": true,
+        "val_ndcg10_full_avg": 0.019336
+      },
+      "seraf2_u": {
+        "beta0": 4.5,
+        "gamma": 1.0,
+        "beta_g": -0.75,
+        "lambda": 1.0,
+        "boundary_extended": true,
+        "val_ndcg10_full_avg": 0.019424
+      },
+      "g1_mde_by_rho_comp": {
+        "10|density_static": 0.013054,
+        "10|seraf2_u": 0.012716,
+        "30|density_static": 0.012618,
+        "30|seraf2_u": 0.012227
+      },
+      "g2_mde_by_rho": {
+        "10": 0.001474,
+        "30": 0.001366,
+        "50": 0.001857
+      }
+    },
+    "musical_instruments": {
+      "lightgcn": {
+        "10": {
+          "embedding_dim": 64,
+          "epochs": 400,
+          "lr": 0.002,
+          "reg": 0.1,
+          "tuned_at_rho": "10",
+          "val_ndcg10_seed2026": 0.006818
+        },
+        "30": {
+          "embedding_dim": 64,
+          "epochs": 200,
+          "lr": 0.005,
+          "reg": 0.1,
+          "tuned_at_rho": "30",
+          "val_ndcg10_seed2026": 0.007693
+        },
+        "50": {
+          "embedding_dim": 128,
+          "epochs": 400,
+          "lr": 0.002,
+          "reg": 0.1,
+          "tuned_at_rho": "50",
+          "val_ndcg10_seed2026": 0.006245
+        }
+      },
+      "density_static": {
+        "beta0": 2.5,
+        "beta_g": 0.0,
+        "boundary_extended": false,
+        "val_ndcg10_full_avg": 0.008371
+      },
+      "seraf2_u": {
+        "beta0": 5.0,
+        "gamma": 1.0,
+        "beta_g": 0.0,
+        "lambda": 1.0,
+        "boundary_extended": true,
+        "val_ndcg10_full_avg": 0.008606
+      },
+      "g1_mde_by_rho_comp": {
+        "10|density_static": 0.011925,
+        "10|seraf2_u": 0.011909,
+        "30|density_static": 0.014291,
+        "30|seraf2_u": 0.014358
+      },
+      "g2_mde_by_rho": {
+        "10": 0.00092,
+        "30": 0.000751,
+        "50": 0.000471
+      }
+    }
+  },
+  "pooled_g1_mde_by_rho_comp": {
+    "10|density_static": 0.00884,
+    "10|seraf2_u": 0.008711,
+    "30|density_static": 0.009532,
+    "30|seraf2_u": 0.009429
+  },
+  "pooled_g2_mde_by_rho": {
+    "10": 0.000869,
+    "30": 0.000779,
+    "50": 0.000958
+  }
+}

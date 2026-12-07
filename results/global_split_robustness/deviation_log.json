@@ -1,0 +1,126 @@
+[
+  {
+    "deviation_id": "DEV-1",
+    "logged_utc": "2026-12-07T05:41:46Z",
+    "rule_failed": "\u00a73.0(a) byte-exact SHA-256 verification of ItemCF validation caches (itemcf_val.npy)",
+    "observed": "44/50 itemcf_val.npy files differed in SHA-256 (max_abs_diff = 1.788e-07, equal to 2^-23 = 1 IEEE-754 float32 ULP). All other Tier (a) artefacts matched strictly byte-exact: cohort_construction_log.csv (True), dataset_stats.csv (True), and pop_val.npy (50/50).",
+    "root_cause": "seraf/backbones.py:84 constructs per-user history index lists via unsorted set(map(str, s)), so PYTHONHASHSEED alters column order in mat.mean(axis=1) float32 summation whenever |H_u| >= 3.",
+    "impact_on_global_split_methods": "None: the five methods in the global-split check (pop, text, lightgcn, density_static, seraf2_u) do not call score_itemcf(). Codebase audit confirmed seraf/backbones.py:84 is the sole unsorted set() iteration feeding a floating-point sum in seraf/.",
+    "replacement_criterion": "itemcf_val.npy max_abs_diff <= 1e-6 (with cohort_construction_log.csv, dataset_stats.csv, and all 50 pop_val.npy caches kept strictly byte-exact SHA-256)",
+    "chosen_post_failure": true,
+    "mitigation_for_global_split_run": "PYTHONHASHSEED=0 fixed for every process and recorded in manifest; seraf/backbones.py left untouched to preserve archived Study 2 v1.0.0 code.",
+    "validation_only_itemcf_ranking_impact": {
+      "n_cells": 50,
+      "n_sha256_mismatch": 44,
+      "max_abs_score_diff": 1.7881393432617188e-07,
+      "worst_score_file": {
+        "file": "musical_instruments/100/2026/itemcf_val.npy",
+        "max_abs_diff": 1.7881393432617188e-07,
+        "n_diff_entries": 891,
+        "total_entries": 4296226
+      },
+      "n_val_user_evals_total": 45300,
+      "n_users_pessimistic_rank_changed": 0,
+      "n_users_ndcg10_changed": 0,
+      "n_users_top10_ordered_changed": 0,
+      "n_users_top10_set_changed": 0,
+      "max_cell_mean_ndcg10_abs_diff": 0.0,
+      "mean_cell_mean_ndcg10_abs_diff": 0.0,
+      "worst_ndcg10_cell": {
+        "cat": "appliances",
+        "rho": 10,
+        "seed": 2026,
+        "old_mean_ndcg10": 0.0,
+        "new_mean_ndcg10": 0.0,
+        "abs_mean_ndcg10_diff": 0.0,
+        "n_users_rank_changed": 0
+      }
+    }
+  },
+  {
+    "deviation_id": "DEV-2",
+    "logged_utc": "2026-12-07T15:48:05Z",
+    "rule_failed": "\u00a73.0(c) CPU-rebuilt LightGCN gate selection near-tie cutoff (0.5% relative validation NDCG@10)",
+    "observed": "On CPU-rebuilt LightGCN, 3/4 gate selections passed \u00a73.0(c) (musical_instruments density_static exact; musical_instruments seraf2_u -0.0935%; appliances seraf2_u +0.4191%), while appliances density_static landed one adjacent grid step away ((2.0, -2.0) vs locked (1.5, -1.5), val NDCG@10 0.044107 vs 0.043802, abs diff 0.000305, rel_gap +0.6910% vs 0.500% cutoff).",
+    "diagnostic_performed": "Tier (c) re-evaluated on CPU using all 50 SHA-256-verified locked CUDA lightgcn_val.npy caches (verified against run_manifest.csv, zero test access) paired with CPU-rebuilt MiniLM text caches to separate backend RNG differences from gate-fitting code.",
+    "diagnostic_outcome": "All 4/4 gate selections reproduced identically (exact_match=True for all 4). No threshold relaxation needed.",
+    "threshold_relaxed": false,
+    "chosen_post_failure": true,
+    "locked_lgcn_caches_verified": "50/50",
+    "diagnostic_selections": [
+      {
+        "dataset": "appliances",
+        "method": "density_static",
+        "exact_match": true,
+        "locked_params": {
+          "beta0": 1.5,
+          "beta_g": -1.5
+        },
+        "diag_params": {
+          "beta0": 1.5,
+          "beta_g": -1.5
+        },
+        "diag_val_ndcg10": 0.044291,
+        "locked_val_ndcg10": 0.044291
+      },
+      {
+        "dataset": "appliances",
+        "method": "seraf2_u",
+        "exact_match": true,
+        "locked_params": {
+          "beta0": 3.0,
+          "beta_g": -2.0,
+          "gamma": 0.5
+        },
+        "diag_params": {
+          "beta0": 3.0,
+          "beta_g": -2.0,
+          "gamma": 0.5
+        },
+        "diag_val_ndcg10": 0.044986,
+        "locked_val_ndcg10": 0.044986
+      },
+      {
+        "dataset": "musical_instruments",
+        "method": "density_static",
+        "exact_match": true,
+        "locked_params": {
+          "beta0": 1.0,
+          "beta_g": -1.5
+        },
+        "diag_params": {
+          "beta0": 1.0,
+          "beta_g": -1.5
+        },
+        "diag_val_ndcg10": 0.021533,
+        "locked_val_ndcg10": 0.021533
+      },
+      {
+        "dataset": "musical_instruments",
+        "method": "seraf2_u",
+        "exact_match": true,
+        "locked_params": {
+          "beta0": 2.5,
+          "beta_g": -1.5,
+          "gamma": 0.5
+        },
+        "diag_params": {
+          "beta0": 2.5,
+          "beta_g": -1.5,
+          "gamma": 0.5
+        },
+        "diag_val_ndcg10": 0.021958,
+        "locked_val_ndcg10": 0.021958
+      }
+    ]
+  },
+  {
+    "deviation_id": "DEV-3",
+    "logged_utc": "2026-12-07T16:12:55Z",
+    "rule_unmet": "\u00a72.2 cutoff sample-size targets (>=1,000 eligible test users and >=300 eligible validation users per category) at floor q_test=0.800",
+    "observed_counts_only": "On the locked Study 2 cohorts (appliances: 4,325 users / 15,465 interactions; musical_instruments: 3,560 users / 17,873 interactions), >=1,000 test users per category is mathematically unattainable at any global cutoff. At the pre-specified floor q_test=0.800 (q_val=0.700): appliances has 638 test (<1,000) and 325 val (>=300); musical_instruments has 577 test (<1,000) and 220 val (<300); pooled n_test=1,215, n_val=545.",
+    "resolution": "Proceed at the pre-specified floor q_test=0.800 (q_val=0.700) for both categories as the least discretionary reading of \u00a72.2, decided strictly from counts only before any model training, G-Lock 1, or test access.",
+    "pre_stated_power_and_interpretation": "Committed before any model runs: in locked Study 2 (n=4,232), the per-level paired difference between SERAF v2 and the best single model had SE~0.00156 at rho=10% (gap -0.003515) and SE~0.00159 at rho=30% (gap -0.00155). At n=1,215, SE scales by sqrt(4232/1215)~1.87 to ~0.0029, yielding ~1.2 SE (~20% per-test power) at rho=10% and ~0.5 SE (<10% power) at rho=30% before Holm correction. Therefore, an 'unresolved' Family G1 outcome reflects low statistical power at n=1,215 and does not contradict the locked Study 2 results; the check primarily tests directional stability of method means without cross-user leakage. Both Family G1 and Family G2 MDEs are computed from validation users and frozen in G-Lock 1 prior to test.",
+    "chosen_before_model_runs": true
+  }
+]

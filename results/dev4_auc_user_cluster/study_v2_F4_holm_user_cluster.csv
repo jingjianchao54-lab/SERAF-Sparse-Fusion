@@ -1,0 +1,13 @@
+family_id,hypothesis_id,dataset,method_a,method_b,mean_a,mean_b,p_raw,p_holm,p_raw_user_cluster,p_holm_user_cluster,reject_user_cluster_0.05
+Dev-F4,H3a-v2,all_beauty,seraf2_u,seraf2_u,0.870672,0.256059,0,0,0,0,True
+Dev-F4,H3b-v2,all_beauty,seraf2_u,density_static,0.56971,0.5,0.0001,0.0004,9.999e-05,0.00039996,True
+Dev-F4,H3c-v2,all_beauty,seraf2_u,count_gate_g,0.56971,0.551666,0.0001,0.0004,9.999e-05,0.00039996,True
+Dev-F4,H3a-v2,handmade,seraf2_u,seraf2_u,0.920049,0.588386,0,0,0,0,True
+Dev-F4,H3b-v2,handmade,seraf2_u,density_static,0.536012,0.5,0.0001,0.0004,9.999e-05,0.00039996,True
+Dev-F4,H3c-v2,handmade,seraf2_u,count_gate_g,0.536012,0.541462,0.0001,0.0004,0.00539946,0.00539946,True
+F4-v2,H3a-v2,appliances,seraf2_u,seraf2_u,0.866426,0.444971,0,0,0,0,True
+F4-v2,H3b-v2,appliances,seraf2_u,density_static,0.5177,0.5,0.0001,0.0004,0.00049995,0.00149985,True
+F4-v2,H3c-v2,appliances,seraf2_u,count_gate_g,0.5177,0.510301,0.0001,0.0004,0.0009999,0.0019998,True
+F4-v2,H3a-v2,musical_instruments,seraf2_u,seraf2_u,0.843725,0.345377,0,0,0,0,True
+F4-v2,H3b-v2,musical_instruments,seraf2_u,density_static,0.487804,0.5,0.0001,0.0004,0.0220978,0.0220978,True
+F4-v2,H3c-v2,musical_instruments,seraf2_u,count_gate_g,0.487804,0.470917,0.0001,0.0004,9.999e-05,0.00039996,True

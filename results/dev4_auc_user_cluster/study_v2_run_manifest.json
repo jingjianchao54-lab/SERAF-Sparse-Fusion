@@ -1,0 +1,46 @@
+{
+  "script": "dev4_auc_user_cluster_bootstrap.py",
+  "script_sha256": "adc9b61a3d143adfa9ba39aa853a643943992342ce75b21c6ff3ee97bebd4fb3",
+  "study": "v2",
+  "inputs": {
+    "reliability_per_user.csv.gz": "050cedbfb3558807c9b8f5683212bc03b11a67b86a78f042344ef0d6557a190e",
+    "reliability_diagnostics.csv": "5e62b168e7672dc1447616df994628595f459ea71038ae62032b5b91e685a9cb",
+    "holm_significance.csv": "8de4c28a4b9e6f5d0e23ccf48c7ac5f3ce0549590c263c04bb756bdc625158dc",
+    "reliability_bins.csv": "7fce8d43e50437199075df9a21d14f57f65527deff3ae1f64a8fdbc963ab2d26"
+  },
+  "n_boot": 10000,
+  "seed": 20261127,
+  "seed_rule": "SeedSequence([seed, crc32('study:dataset')]); independent of gate",
+  "datasets": [
+    "all_beauty",
+    "appliances",
+    "handmade",
+    "musical_instruments"
+  ],
+  "validation_gates": {
+    "G-a_kernel_vs_sklearn": {
+      "pass": "True",
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    "G-b_point_auc_and_ties_vs_locked": {
+      "pass": true,
+      "failures": []
+    },
+    "G-c_instance_count_vs_locked_n_users": {
+      "pass": true,
+      "failures": []
+    },
+    "G-d_reliability_bins_vs_locked": {
+      "pass": true,
+      "failures": []
+    }
+  },
+  "all_gates_pass": true,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.2.2"
+  },
+  "runtime_s": 369.8,
+  "verification_scope": "Proves identical rows, labels, scores and point estimates to the locked AUC tests and an exact weighted kernel. Cannot detect errors upstream of reliability_per_user.csv.gz; within_rho is a descriptive, non-pre-specified estimand."
+}

@@ -1,0 +1,5 @@
+study,dataset,gate_a,gate_b,estimand,auc_a,auc_b,delta_auc,ci_low_user,ci_high_user,p_diff_raw_user,n_users,B,boot_seed
+v1,all_beauty,seraf_u,count_gate,pooled,0.579438,0.543654,0.035784,0.021026,0.050548,0.000100,995,10000,20261127
+v1,all_beauty,seraf_u,count_gate,within_rho,0.551887,0.505072,0.046815,0.028686,0.065247,0.000100,995,10000,20261127
+v1,handmade,seraf_u,count_gate,pooled,0.584973,0.543493,0.041480,0.023829,0.059260,0.000100,992,10000,20261127
+v1,handmade,seraf_u,count_gate,within_rho,0.570889,0.523171,0.047718,0.027496,0.068156,0.000100,992,10000,20261127

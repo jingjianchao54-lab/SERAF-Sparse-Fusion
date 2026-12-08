@@ -1,0 +1,44 @@
+{
+  "script": "dev4_auc_user_cluster_bootstrap.py",
+  "script_sha256": "adc9b61a3d143adfa9ba39aa853a643943992342ce75b21c6ff3ee97bebd4fb3",
+  "study": "v1",
+  "inputs": {
+    "reliability_per_user.csv.gz": "8a4b8b0de1af733662e3518b444fe02905097e9faab0763fea739c7c5d49392e",
+    "reliability_diagnostics.csv": "2d274b3a6e0f9658af4bcb4df974190333d1f738660c555ea2534d56f53805a1",
+    "holm_significance.csv": "1ecc8eddd5d6fa343c9b8735c05a97980d2b31a146ab5d95fb7da6c5d4d52ed0",
+    "reliability_bins.csv": "63557b23406e78905ac9b9aa1ef60fac050534dfdb26b431830bb4fcb73a2198"
+  },
+  "n_boot": 10000,
+  "seed": 20261127,
+  "seed_rule": "SeedSequence([seed, crc32('study:dataset')]); independent of gate",
+  "datasets": [
+    "all_beauty",
+    "handmade"
+  ],
+  "validation_gates": {
+    "G-a_kernel_vs_sklearn": {
+      "pass": "True",
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    "G-b_point_auc_and_ties_vs_locked": {
+      "pass": true,
+      "failures": []
+    },
+    "G-c_instance_count_vs_locked_n_users": {
+      "pass": true,
+      "failures": []
+    },
+    "G-d_reliability_bins_vs_locked": {
+      "pass": true,
+      "failures": []
+    }
+  },
+  "all_gates_pass": true,
+  "versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.2.2"
+  },
+  "runtime_s": 56.3,
+  "verification_scope": "Proves identical rows, labels, scores and point estimates to the locked AUC tests and an exact weighted kernel. Cannot detect errors upstream of reliability_per_user.csv.gz; within_rho is a descriptive, non-pre-specified estimand."
+}

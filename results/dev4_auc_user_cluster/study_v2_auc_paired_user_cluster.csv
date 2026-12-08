@@ -1,0 +1,9 @@
+study,dataset,gate_a,gate_b,estimand,auc_a,auc_b,delta_auc,ci_low_user,ci_high_user,p_diff_raw_user,n_users,B,boot_seed
+v2,all_beauty,seraf2_u,count_gate_g,pooled,0.569710,0.551666,0.018044,0.011401,0.024704,0.000100,995,10000,20261127
+v2,all_beauty,seraf2_u,count_gate_g,within_rho,0.549394,0.505072,0.044322,0.027084,0.061167,0.000100,995,10000,20261127
+v2,appliances,seraf2_u,count_gate_g,pooled,0.517700,0.510301,0.007399,0.003134,0.011648,0.001000,2210,10000,20261127
+v2,appliances,seraf2_u,count_gate_g,within_rho,0.521011,0.505023,0.015987,0.004812,0.027215,0.005000,2210,10000,20261127
+v2,handmade,seraf2_u,count_gate_g,pooled,0.536012,0.541462,-0.005450,-0.009209,-0.001616,0.005399,992,10000,20261127
+v2,handmade,seraf2_u,count_gate_g,within_rho,0.500000,0.523171,-0.023171,-0.038558,-0.007765,0.003100,992,10000,20261127
+v2,musical_instruments,seraf2_u,count_gate_g,pooled,0.487804,0.470917,0.016887,0.013370,0.020370,0.000100,2022,10000,20261127
+v2,musical_instruments,seraf2_u,count_gate_g,within_rho,0.561796,0.517649,0.044147,0.032396,0.055663,0.000100,2022,10000,20261127

@@ -1,0 +1,7 @@
+family_id,hypothesis_id,dataset,method_a,method_b,mean_a,mean_b,p_raw,p_holm,p_raw_user_cluster,p_holm_user_cluster,reject_user_cluster_0.05
+F4,H3a,all_beauty,seraf_u,seraf_u,0.748371,0.346248,0,0,0,0,True
+F4,H3b,all_beauty,seraf_u,static_g,0.579438,0.5,0.0001,0.0004,9.999e-05,0.00039996,True
+F4,H3c,all_beauty,seraf_u,count_gate,0.579438,0.543654,0.0001,0.0004,9.999e-05,0.00039996,True
+F4,H3a,handmade,seraf_u,seraf_u,0.811817,0.665419,0,0,0,0,True
+F4,H3b,handmade,seraf_u,static_g,0.584973,0.5,0.0001,0.0004,9.999e-05,0.00039996,True
+F4,H3c,handmade,seraf_u,count_gate,0.584973,0.543493,0.0001,0.0004,9.999e-05,0.00039996,True

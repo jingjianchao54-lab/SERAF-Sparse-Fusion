@@ -1,4 +1,63 @@
-# SERAF: Two-Study Hash-Locked Evaluation of Reliability-Aware Fusion for Sparse Review-Based Recommendation
+# SERAF: Two-Study Author-Locked Evaluation of Reliability-Aware Fusion for Sparse Review-Based Recommendation
+
+## Correction notice (v1.1.1, dated 2026-12-08)
+
+This release corrects how earlier versions of this README described the
+evidence. No locked result file, hash lock or historical script has been
+changed; v1.0.0 and v1.1.0 remain archived on Zenodo as released.
+
+1. **The global-time-split check is not leak-free.** Versions up to v1.1.0
+   called it "leak-free". It restricts the interactions used to build model
+   inputs to those before a global cutoff, but it runs inside the Study 2
+   cohort, which was chosen with the full time range. Later events still
+   affect which users and items pass the core filter, where the cutoff
+   quantiles fall, which users go to validation or test, and the test targets
+   overlap those of the locked Study 2 split. Read it as a sensitivity
+   analysis conditional on that cohort.
+2. **OSF registration scope.** The OSF registration
+   (https://osf.io/2ug36, DOI 10.17605/OSF.IO/2UG36, frozen
+   2026-12-07T05:20:36Z) froze the analysis specification only (repository
+   commit `ffa7ef8f`). The runner scripts were finalised afterwards and tagged
+   as v1.1.0 (commit `0814a74c`). The Study 1 and Study 2 protocols were not
+   registered externally.
+3. **Lock provenance.** `LOCK*.json` files and `verify_locks.py` show that
+   the released files match the recorded hashes. The locks were recorded by
+   the authors; the repository cannot show when they were created relative to
+   test access.
+4. **Pipeline-check deviations.** The tiered pipeline check did not pass as
+   specified (see `results/global_split_robustness/deviation_log.md`). In
+   particular, the CPU-rebuilt LightGCN stop condition failed (0.6910% against
+   a 0.500% cut-off); the subsequent check with the locked CUDA caches verifies
+   gate-fitting equivalence only, not end-to-end CPU parity.
+5. **AUC resampling unit (DEV-4).** The text-win AUC tests in
+   `results/study1_v1/holm_significance.csv` (F4) and
+   `results/study2_v2/holm_significance.csv` (F4-v2, Dev-F4) resampled
+   user x retention x seed rows, not users. The `n_users` field of those rows
+   counts rows. A user-cluster re-analysis with the same point estimates is in
+   `results/dev4_auc_user_cluster/` (script
+   `scripts/dev4_auc_user_cluster_bootstrap.py`, runner `run_dev4_auc.sh`).
+   The historical intervals are kept for the record and should not be read
+   as user-level uncertainty.
+6. **Retention levels are nominal.** Each user keeps max(1, ceil(n * rho))
+   training interactions, so the share of training rows kept is above rho in
+   sparse logs.
+
+### Reproducing the global-cutoff sensitivity analysis
+
+`run_global_split.sh` is the script used on the authors' server and is kept
+unchanged. Use the portable wrapper instead:
+
+```bash
+pip install -r requirements.txt
+DATA_DIR=/path/to/amazon2023 MODELS_DIR=/path/to/models \
+  bash run_global_split_portable.sh
+```
+
+The wrapper checks its inputs, stages the released pipeline-check report and
+deviation log (the main pass expects them), records an environment snapshot,
+runs on CPU and compares the regenerated tables with the released ones. The
+exact package versions of the original run are in
+`results/global_split_robustness/environment_original_run.txt`.
 
 Official code, internal hash-lock records, test-access logs, and locked summary results for:
 
